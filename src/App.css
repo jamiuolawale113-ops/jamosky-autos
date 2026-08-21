@@ -42,8 +42,26 @@
 }
 
 .search-box {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: width 0.3s ease-out, opacity 0.25s ease-out;
+  z-index: 10;
+}
+
+.search-box.mobile-search-open {
+  width: min(75vw, 280px);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-search-icon-btn {
+  display: none;
 }
 
 .search-input {
@@ -533,21 +551,80 @@
 }
 
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .navbar {
-    flex-direction: row;
-    align-items: center;
     padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    white-space: nowrap;
   }
 
   .navbar-center {
-    flex: 1;
-    max-width: 100%;
+  position: relative;
+  margin-left: auto;
+  margin-right: 10px;   /* pulls the icon close to the Garage button */
+  display: flex;
+  align-items: center;
+}
+
+  .mobile-search-icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    border-radius: 8px;
   }
 
-  .navbar-right {
+  .mobile-search-icon-btn:hover {
+    background-color: #f1f5f9;
+  }
+
+  /* .navbar-center.mobile-search-open {
+    flex: 1;
+    max-width: none;
+  } */
+
+  .search-box {
+    display: none;
+  }
+
+  .search-box.mobile-search-open {
     display: flex;
-    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .search-box.mobile-search-open {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    padding: 10px 60px 10px 16px;
+    width: 100%;
+  }
+
+  .close-mobile-search-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clear-search-btn {
+    right: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .product-grid {
@@ -562,17 +639,13 @@
     display: none;
   }
 
-  
   .garage-btn {
     width: 38px;
     height: 38px;
-
     padding: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: relative;
   }
 
@@ -581,20 +654,16 @@
     height: 22px;
   }
 
-  
   .garage-badge {
     position: absolute;
     top: -5px;
     right: -5px;
-
     font-size: 10px;
     min-width: 16px;
     height: 16px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
   }
 
@@ -618,12 +687,25 @@
 
   .category-btn {
     flex-shrink: 0;
-    white-space:nowrap;
+    white-space: nowrap;
   }
 
-  .add-to-cart-btn:active, .garage-btn:active, .category-btn:active {
-  transform: scale(0.97);
-}
+  .quantity-controls button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .add-to-cart-btn:active,
+  .garage-btn:active,
+  .category-btn:active {
+    transform: scale(0.97);
+  }
 }
 
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .navbar-center {
+    max-width: 280px;
+  }
+}
 
