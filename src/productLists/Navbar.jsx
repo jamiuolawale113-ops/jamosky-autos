@@ -1,13 +1,15 @@
 import cartIcon from '../assets/cart.png';
+import { useState } from 'react';
 
 function Navbar({ searchTerm, setSearchTerm, cartCount, onOpenCart }) {
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   return (
     <header className="navbar">
       <div className="navbar-left">
         <h1 className="logo-text">Jamosky's <span>Autos</span></h1>
       </div>
 
-      <div className="navbar-center">
+      <div className={`navbar-center ${mobileSearchOpen ? 'mobile-search-open' : ''}`}>
         <div className="search-box">
           <input
             type="text"

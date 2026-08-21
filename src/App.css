@@ -200,7 +200,7 @@
 .card-image-container img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -535,11 +535,13 @@
 
 @media (max-width: 768px) {
   .navbar {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
   }
 
   .navbar-center {
+    flex: 1;
     max-width: 100%;
   }
 
@@ -555,4 +557,73 @@
   .cart-sidebar {
     max-width: 100%;
   }
+
+  .garage-text {
+    display: none;
+  }
+
+  
+  .garage-btn {
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+  }
+
+  .garage-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  
+  .garage-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .category-filter {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 5px 10px 12px;
+    margin: 20px 0;
+    scrollbar-width: none;
+  }
+
+  .category-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-btn {
+    flex-shrink: 0;
+    white-space:nowrap;
+  }
+
+  .add-to-cart-btn:active, .garage-btn:active, .category-btn:active {
+  transform: scale(0.97);
 }
+}
+
+
