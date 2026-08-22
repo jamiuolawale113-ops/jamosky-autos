@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import products from './productLists/products';
 import Cards from './productLists/Cards';
 import Cart from './productLists/Cart';
+import CheckoutModal from './productLists/CheckoutModal';
 import Navbar from './productLists/Navbar';
 import './App.css';
 
@@ -18,6 +19,7 @@ function App() {
 
   
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
  
   const [searchTerm, setSearchTerm] = useState('');
@@ -151,6 +153,14 @@ function App() {
         updateQuantity={updateQuantity}
         removeFromCart={removeFromCart}
         clearCart={clearCart}
+        onCheckout={() => setIsCheckoutOpen(true)}
+      />
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        cartItems={cartItems}
+        onOrderSuccess={clearCart}
       />
 
       

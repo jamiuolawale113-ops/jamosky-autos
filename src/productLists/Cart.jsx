@@ -6,7 +6,8 @@ function Cart({
   cartItems,
   updateQuantity,
   removeFromCart,
-  clearCart
+  clearCart,
+  onCheckout
 }) {
   if (!isOpen) return null;
 
@@ -21,9 +22,8 @@ function Cart({
   }, 0);
 
   const handleCheckout = () => {
-    alert(`Thank you for your order! Total amount: ${formatPrice(totalPrice)}`);
-    clearCart();
     onClose();
+    onCheckout();
   };
 
   return (
